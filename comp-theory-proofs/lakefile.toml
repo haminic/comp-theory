@@ -1,0 +1,10 @@
+name = "comp-theory-proofs"
+version = "0.1.0"
+defaultTargets = ["comp-theory-proofs"]
+
+[[lean_lib]]
+name = "CompTheoryProofs"
+
+[[lean_exe]]
+name = "comp-theory-proofs"
+root = "Main"

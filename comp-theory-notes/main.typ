@@ -19,4 +19,9 @@
 ┗━━━━━━━━━━━━━━━━━━┛
 */
 
+#show raw: set text(
+  font: "Maple Mono NF"
+)
+
 #include "chapters/01_reglang.typ"
+#include "chapters/02_context-free-lang.typ"

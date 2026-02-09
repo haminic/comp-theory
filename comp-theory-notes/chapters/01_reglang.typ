@@ -6,7 +6,6 @@
 
 #def-box[
   A *deterministic finite automaton* (DFA) is a 5-tuple $(Q, Sigma, delta, q_0, F)$, where
-
   - $Q$ is a finite set of _states_,
   - $Sigma$ is a finite set called the _alphabet_,
   - $delta colon Q times Sigma -> Q$ is the _transition function_,
@@ -19,9 +18,8 @@
 The term *recognize* here, means that, starting from $q_0$, then the iterative process of applying $delta$ to the pair $("current state", "next string char")$ will land you on a state in $F$.
 
 We define 3 operations on languages as follows:
-
-- *Union*: $A union B = { x bar x in A "or" x in B }$.
-- *Concatenation*: $A compose B = A B = { x y bar x in A "and" x in B }$.
+- *Union*: $A union B = { x | x in A "or" x in B }$.
+- *Concatenation*: $A compose B = A B = { x y | x in A "and" x in B }$.
 - *Star*: $A^* = { x_1 x_2 dots.c x_k | k >= 0 "and" x_i in A }$
 
 We will now show that these operations are closed over all regular languages. But first, we require auxiliary objects called *nondeterministic finite automata*.
@@ -30,7 +28,6 @@ We will now show that these operations are closed over all regular languages. Bu
 
 #def-box[
   A *nondeterministic finite automaton* (NFA) is a 5-tuple $(Q, Sigma, delta, q_0, F)$, where
-
   - ...
   - $delta colon Q times Sigma_epsilon -> cal(P) (Q)$ is the transition function,
   - ...
@@ -64,7 +61,6 @@ Now, with the notion of NFA, proving the closure of union, concatenation, and st
 
 #def-box[
   We say $R$ is a *regular expression* (over an alphabet $Sigma$) if $R$ is
-
   - $a$ for some $a in Sigma$,
   - $epsilon$,
   - $emptyset$,
@@ -85,7 +81,6 @@ The proof is trivial in the backward direction. The forward direction will benef
 
 #def-box[
   A *generalized nondeterministic finite automaton* (GNFA) is a 5-tuple $(Q, Sigma, delta, q_"start", q_"accept")$, where
-
   - ...
   - $delta colon ( Q \\ { q_"accept" } ) times ( Q \\ { q_"start" } ) -> cal(R) $, where $cal(R)$ is the set of all regular expressions over $Sigma$,
   - $q_"start"$ is the start state, and
@@ -123,7 +118,6 @@ We may now prove the forward direction of the theorem:
 
 #thm-box-with-proof[
   (Pumping lemma) If $A$ is a regular language, then there is a number $p$ (the pumping length) where if $s in A$ and $|s| >= p$, then we can rewrite $s = x y z$ with the properties:
-
   - for each $i >= 0$, $x y^i z in A$,
   - $|y| > 0$, and
   - $|x y| <= p$.

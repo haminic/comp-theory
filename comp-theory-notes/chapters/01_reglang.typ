@@ -15,7 +15,7 @@
   Moreover, a language is *regular* if some finite automaton $R$ _recognizes_ it. The language recognized by $R$ can be notated as $L(R)$.
 ]
 
-The term *recognize* here, means that, starting from $q_0$, then the iterative process of applying $delta$ to the pair $("current state", "next string char")$ will land you on a state in $F$.
+The term *recognize* here, means that, starting from $q_0$, then the iterative process of applying $delta$ to the pair $("current state", "next string symbol")$ will land you on a state in $F$.
 
 We define 3 operations on languages as follows:
 - *Union*: $A union B = { x | x in A "or" x in B }$.
@@ -68,7 +68,7 @@ Now, with the notion of NFA, proving the closure of union, concatenation, and st
   - $R_1 compose R_2$, where $R_1$, $R_2$ are regular expressions, or
   - $R^*$, where $R$ is a regular expression.
 
-  We think of each regular expression as a sort of set describing a language $L(R)$, where $a$ represents the set ${ a }$, $epsilon$ represents ${ epsilon }$ which is an empty string set --- we "omit" the braces for single-element "sets" for clarity.
+  We think of each regular expression as a sort of set describing a language $L(R)$, where $a$ represents the set ${ a }$, $epsilon$ represents ${ epsilon }$ which is an empty string set---we "omit" the braces for single-element "sets" for clarity.
 ]
 
 Surprisingly (or not surprisingly so, as seen from how we define regular expressions to be closed under the regular operations), regular languages can all be described by a regular expression:

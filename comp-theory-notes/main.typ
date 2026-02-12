@@ -25,3 +25,5 @@
 
 #include "chapters/01_reglang.typ"
 #include "chapters/02_context-free-lang.typ"
+#include "chapters/03_churchturing.typ"
+#include "chapters/04_decidability.typ"

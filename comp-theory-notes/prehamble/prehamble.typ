@@ -80,6 +80,8 @@
 
 #let avg = expectationvalue
 
+#let ang(..sink) = $angle.l #sink.pos().join($,$) angle.r$
+
 #let dvil = dv.with(s: "/")
 
 #let pdvil = pdv.with(s: "/")
@@ -337,17 +339,22 @@
 
 // #let no-hook = []
 // conditionals
-#let If(body) = [*if* #body *then*:]
-#let Else = [#no-hook *else*:]
-#let Elseif(body) = [#no-hook *else if* #body *then*:]
+#let Ifi(body) = [*if* #body *then*]
+#let If(body) = [#Ifi(body);:]
+#let Elsei = [#no-hook *else*]
+#let Else = [#Elsei;:]
+#let Elseifi(body) = [#no-hook *else if* #body *then*]
+#let Elseif(body) = [#Elseifi(body);:]
 #let Switch(body) = [*switch* #body:]
-#let Case(body) = [#no-hook *case* #body:]
+#let Casei(body) = [#no-hook *case* #body *do*:]
+#let Case(body) = [#Casei(body);:]
 
 // loops
 #let Loop = [*loop*:]
 #let For(body) = [*for* #body *do*:]
 #let While(body) = [*while* #body *do*:]
 #let Dowhile(body) = [*do while* #body:]
+#let Loopuntil(body) = [*loop until* #body:]
 #let Continue = [*continue*]
 
 // body
